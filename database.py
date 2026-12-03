@@ -2,10 +2,17 @@
 from pathlib import Path
 import sqlite3
 import random
+import os
 from datetime import date, timedelta
 import pandas as pd
+from dotenv import load_dotenv
 
-DB_PATH = Path(__file__).parent / "data" / "students.db"
+load_dotenv(Path(__file__).parent / ".env")
+
+configured_db_path = os.getenv("DATABASE_PATH", "data/students.db")
+DB_PATH = Path(configured_db_path)
+if not DB_PATH.is_absolute():
+    DB_PATH = Path(__file__).parent / DB_PATH
 
 def get_connection():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)

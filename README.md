@@ -37,6 +37,17 @@ CSV/XLSX must include `roll_no` and `name`. Optional columns: `course`, `semeste
 ## Reset demo data
 Stop Streamlit and delete `data/students.db`. The next launch recreates the database and sample data. Back up the database before deleting it.
 
+## Environment configuration
+Copy `.env.example` to `.env`, then adjust the values as needed:
+
+```text
+APP_TITLE=Student Analytics
+APP_ICON=📊
+DATABASE_PATH=data/students.db
+```
+
+The `.env` file is ignored by Git. `DATABASE_PATH` may be relative to the project folder or an absolute Windows path.
+
 ## One-click start (Windows)
 1. Extract the ZIP.
 2. Ensure Python 3.10+ is installed and added to PATH.

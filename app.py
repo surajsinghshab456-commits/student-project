@@ -1,11 +1,20 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 from database import init_db, query_df, get_students, import_students
 from analytics import student_summary, subject_summary, monthly_attendance
 from reports import excel_bytes, pdf_bytes
 
-st.set_page_config(page_title="Student Analytics",page_icon="📊",layout="wide")
+load_dotenv(Path(__file__).parent / ".env")
+
+st.set_page_config(
+    page_title=os.getenv("APP_TITLE", "Student Analytics"),
+    page_icon=os.getenv("APP_ICON", "📊"),
+    layout="wide"
+)
 init_db()
 
 st.markdown("""
